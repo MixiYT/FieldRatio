@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.fieldradio.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["SbwVehicleMixin", "AsyncCrewMixin"],
+  "client": ["SbwLauncherMixin", "PlayerUniformMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
+

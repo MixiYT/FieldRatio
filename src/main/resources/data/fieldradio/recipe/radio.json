@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [" R ", "ICI", "ISI"],
+  "key": {
+    "R": {"item": "minecraft:redstone_torch"},
+    "I": {"item": "minecraft:iron_ingot"},
+    "C": {"item": "minecraft:compass"},
+    "S": {"item": "minecraft:redstone"}
+  },
+  "result": {"id": "fieldradio:radio", "count": 1}
+}

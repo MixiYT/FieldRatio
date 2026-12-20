@@ -1,0 +1,34 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="GPL-3.0-only"
+[[mods]]
+modId="fieldradio"
+version="1.28.6"
+displayName="Field Radio for SBW"
+description="Configurable battlefield ambience and a field radio for requesting in-game support."
+[[mixins]]
+config="fieldradio.mixins.json"
+[[dependencies.fieldradio]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
+[[dependencies.fieldradio]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.203,21.2)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.fieldradio]]
+modId="superbwarfare"
+type="required"
+versionRange="[0.8.9.2,0.9)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.fieldradio]]
+modId="tacz"
+type="optional"
+versionRange="[1.1.8,)"
+ordering="AFTER"
+side="BOTH"

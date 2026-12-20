@@ -1,0 +1,92 @@
+{
+  "medicdavid": {
+    "sounds": [
+      "fieldradio:medicdavid"
+    ]
+  },
+  "aidmark": {
+    "sounds": [
+      "fieldradio:aidmark"
+    ]
+  },
+  "leadmark": {
+    "sounds": [
+      "fieldradio:leadmark"
+    ]
+  },
+  "movezira": {
+    "sounds": [
+      "fieldradio:movezira"
+    ]
+  },
+  "basemark": {
+    "sounds": [
+      "fieldradio:basemark"
+    ]
+  },
+  "aidzira": {
+    "sounds": [
+      "fieldradio:aidzira"
+    ]
+  },
+  "contactdavid": {
+    "sounds": [
+      "fieldradio:contactdavid"
+    ]
+  },
+  "medicmark": {
+    "sounds": [
+      "fieldradio:medicmark"
+    ]
+  },
+  "contactmark": {
+    "sounds": [
+      "fieldradio:contactmark"
+    ]
+  },
+  "basedavid": {
+    "sounds": [
+      "fieldradio:basedavid"
+    ]
+  },
+  "leadzira": {
+    "sounds": [
+      "fieldradio:leadzira"
+    ]
+  },
+  "leaddavid": {
+    "sounds": [
+      "fieldradio:leaddavid"
+    ]
+  },
+  "movemark": {
+    "sounds": [
+      "fieldradio:movemark"
+    ]
+  },
+  "contactzira": {
+    "sounds": [
+      "fieldradio:contactzira"
+    ]
+  },
+  "mediczira": {
+    "sounds": [
+      "fieldradio:mediczira"
+    ]
+  },
+  "basezira": {
+    "sounds": [
+      "fieldradio:basezira"
+    ]
+  },
+  "movedavid": {
+    "sounds": [
+      "fieldradio:movedavid"
+    ]
+  },
+  "aiddavid": {
+    "sounds": [
+      "fieldradio:aiddavid"
+    ]
+  }
+}

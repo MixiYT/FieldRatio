@@ -1,0 +1,84 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+group = 'dev.fieldradio'
+version = '1.28.6'
+base.archivesName = 'fieldradio-neoforge-1.21.1'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+sourceSets {
+    skinCheck {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    }
+    gameTest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    }
+}
+
+tasks.register('skinOverlayCheck', JavaExec) {
+    dependsOn skinCheckClasses
+    classpath = sourceSets.skinCheck.output + sourceSets.skinCheck.compileClasspath
+    mainClass = 'dev.fieldradio.SkinOverlayCheck'
+}
+check.dependsOn skinOverlayCheck
+if (providers.gradleProperty("taczJar").isPresent()) {
+    tasks.register("clipCheck", JavaExec) {
+        dependsOn skinCheckClasses
+        classpath = sourceSets.skinCheck.output + sourceSets.skinCheck.compileClasspath
+        mainClass = "dev.fieldradio.Clips"
+        args providers.gradleProperty("taczJar").get()
+    }
+    check.dependsOn clipCheck
+}
+
+repositories {
+    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup('maven.modrinth') } }
+    maven { url = 'https://maven.blamejared.com'; content { includeGroup('info.journeymap') } }
+}
+dependencies {
+    def animator = providers.gradleProperty("animatorJar").orElse(providers.environmentVariable("LOCALAPPDATA").map {
+        it + "/MLauncher/MLauncher/data/instances/Kaboom/mods/player-animation-lib-forge-2.0.4+1.21.1.jar"
+    })
+    if (animator.isPresent() && file(animator.get()).isFile()) compileOnly files(animator.get())
+    else compileOnly "maven.modrinth:playeranimator:2.0.4+1.21.1"
+    if (providers.gradleProperty('sbwJar').isPresent()) {
+        compileOnly files(providers.gradleProperty('sbwJar').get())
+        runtimeOnly files(providers.gradleProperty('sbwJar').get())
+    } else {
+        compileOnly 'maven.modrinth:Cd3DYqzn:izD7dnxq'
+        runtimeOnly 'maven.modrinth:Cd3DYqzn:izD7dnxq'
+    }
+    if (providers.gradleProperty('kotlinJar').isPresent()) {
+        runtimeOnly files(providers.gradleProperty('kotlinJar').get())
+    } else {
+        runtimeOnly 'maven.modrinth:kotlin-for-forge:uhJhCT7X'
+    }
+    if (providers.gradleProperty('taczJar').isPresent()) {
+        compileOnly files(providers.gradleProperty('taczJar').get())
+        runtimeOnly files(providers.gradleProperty('taczJar').get())
+    } else {
+        compileOnly 'maven.modrinth:OypNE65K:62q6mB5Q'
+    }
+    compileOnly 'info.journeymap:journeymap-api-neoforge:2.0.0-1.21.1'
+}
+neoForge {
+    version = providers.gradleProperty('neoVersion').getOrElse('21.1.232')
+    mods {
+        fieldradio {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.gameTest
+        }
+    }
+    runs {
+        client { client(); loadedMods = [mods.fieldradio] }
+        server { server(); programArgument '--nogui'; loadedMods = [mods.fieldradio] }
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'fieldradio'
+            loadedMods = [mods.fieldradio]
+            gameDirectory = file('run-tests')
+        }
+    }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.named('jar', Jar) { from('COPYING') }
